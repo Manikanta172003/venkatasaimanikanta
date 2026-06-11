@@ -93,7 +93,7 @@ const Experience = () => {
           <div className="experience-card glass-card p-8 md:p-12 rounded-3xl relative overflow-hidden group">
             {/* Background gradient effect */}
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 opacity-50 group-hover:opacity-70 transition-opacity duration-500" />
-            
+
             <div className="relative z-10">
               {/* Company header */}
               <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
@@ -111,8 +111,7 @@ const Experience = () => {
                     </span>
                   </div>
                 </div>
-                
-                {/* Duration and location */}
+
                 <div className="flex flex-col space-y-2">
                   <div className="flex items-center space-x-2 text-muted-foreground">
                     <Calendar className="w-5 h-5 text-secondary" />
@@ -121,11 +120,73 @@ const Experience = () => {
                 </div>
               </div>
 
-              {/* Description */}
-              <div className="p-6 glass-card rounded-2xl">
+              {/* Summary */}
+              <div className="p-6 glass-card rounded-2xl mb-8">
                 <p className="text-muted-foreground leading-relaxed text-lg">
-                  Bringing expertise in <span className="text-foreground font-medium">data extraction</span> and <span className="text-foreground font-medium">automation workflows</span> to drive operational excellence.
+                  Specializing in <span className="text-foreground font-medium">AI-powered automation</span>, <span className="text-foreground font-medium">document intelligence</span>, and <span className="text-foreground font-medium">data quality solutions</span>. Delivering end-to-end projects across data annotation pipelines, document processing workflows, LLM validation, and full-stack web application development using Python, FastAPI, and React.
                 </p>
+              </div>
+
+              {/* Project streams */}
+              <div className="achievements-list space-y-6">
+                <h4 className="text-xl font-semibold text-foreground mb-2 font-poppins">
+                  Key Projects & Responsibilities
+                </h4>
+
+                <div className="achievement-item flex items-start space-x-4 p-6 glass-card rounded-2xl hover:bg-primary/5 transition-all duration-300">
+                  <CheckCircle className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-semibold text-foreground mb-2">Data Annotation & Labeling</h5>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Annotated and labeled unstructured documents in a human-in-the-loop (HITL) pipeline, extracting and validating metadata fields to produce clean, structured datasets for ML model training and downstream ETL workflows.
+                    </p>
+                    <p className="text-xs text-primary/80 mt-2 italic">ETL · Excel · Cloud Storage · HITL Pipeline · Metadata Tagging</p>
+                  </div>
+                </div>
+
+                <div className="achievement-item flex items-start space-x-4 p-6 glass-card rounded-2xl hover:bg-primary/5 transition-all duration-300">
+                  <CheckCircle className="w-6 h-6 text-secondary mt-1 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-semibold text-foreground mb-2">Document Integration Mapping</h5>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Extracted metadata from raw PDFs, applied structured naming conventions, and migrated renamed documents to SharePoint Cloud — enabling searchable cataloging at scale with improved governance and discoverability.
+                    </p>
+                    <p className="text-xs text-primary/80 mt-2 italic">Document Integration · Metadata Extraction · PDF Processing · Data Mapping</p>
+                  </div>
+                </div>
+
+                <div className="achievement-item flex items-start space-x-4 p-6 glass-card rounded-2xl hover:bg-primary/5 transition-all duration-300">
+                  <CheckCircle className="w-6 h-6 text-accent mt-1 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-semibold text-foreground mb-2">LLM Validation & Data Quality Analysis</h5>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Reviewed and validated LLM extraction outputs against source documents, flagged discrepancies, and provided structured QA feedback — driving iterative improvements that increased extraction accuracy and data reliability.
+                    </p>
+                    <p className="text-xs text-primary/80 mt-2 italic">LLM Validation · Data Quality · QA Testing · Document Extraction</p>
+                  </div>
+                </div>
+
+                <div className="achievement-item flex items-start space-x-4 p-6 glass-card rounded-2xl hover:bg-primary/5 transition-all duration-300">
+                  <CheckCircle className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-semibold text-foreground mb-2">Document Intelligence Automation <span className="text-xs text-primary/80 font-normal">(AI Innovation)</span></h5>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Built a full-stack web application that uses AI to automatically read uploaded documents and extract key data fields. Implemented a multi-AI provider approach with fallback logic for reliability, plus secure login, database storage, and production deployment.
+                    </p>
+                    <p className="text-xs text-primary/80 mt-2 italic">Python · FastAPI · React · Groq AI · PostgreSQL</p>
+                  </div>
+                </div>
+
+                <div className="achievement-item flex items-start space-x-4 p-6 glass-card rounded-2xl hover:bg-primary/5 transition-all duration-300">
+                  <CheckCircle className="w-6 h-6 text-secondary mt-1 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-semibold text-foreground mb-2">Clinical Trial Navigator — AI Physician Insights <span className="text-xs text-primary/80 font-normal">(AI Innovation)</span></h5>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Developed an AI-powered physician profiling feature using Groq AI that generates plain-language expertise summaries from published research. Built a multi-source pipeline with AI-assisted validation and specialty-based relevance scoring for clinical trial fit assessment.
+                    </p>
+                    <p className="text-xs text-primary/80 mt-2 italic">Python · FastAPI · React · Groq AI</p>
+                  </div>
+                </div>
               </div>
 
               {/* Technologies & Skills Applied */}
@@ -135,8 +196,10 @@ const Experience = () => {
                 </h5>
                 <div className="flex flex-wrap gap-3">
                   {[
-                    'Python', 'Excel', 'Metadata Extraction', 
-                    'Data Extraction', 'Automation Workflows', 'Data Operations'
+                    'Python', 'FastAPI', 'React.js', 'Groq AI', 'LLM Integration',
+                    'Prompt Engineering', 'PostgreSQL', 'ETL Pipelines',
+                    'Metadata Extraction', 'Document Intelligence', 'Power BI',
+                    'Excel', 'AWS (EC2)', 'CI/CD', 'Git'
                   ].map((skill) => (
                     <span
                       key={skill}
