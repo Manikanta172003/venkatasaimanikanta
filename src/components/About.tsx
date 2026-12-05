@@ -3,49 +3,41 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // Import icons from lucide-react
-import { Code2, Database, Cloud, GitBranch, Settings, BarChart3, PieChart, Monitor, FileText } from 'lucide-react';
+import { Award, BarChart3, Code2, Database, FileText, GitBranch } from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
-const skills = [{
-  name: 'Python',
-  icon: Code2,
-  color: 'text-yellow-400'
-}, {
-  name: 'Data Analytics',
-  icon: BarChart3,
-  color: 'text-cyan-400'
-}, {
-  name: 'SQL',
-  icon: Database,
-  color: 'text-blue-400'
-}, {
-  name: 'Data Visualization',
-  icon: PieChart,
-  color: 'text-green-400'
-}, {
-  name: 'AWS',
-  icon: Cloud,
-  color: 'text-orange-400'
-}, {
-  name: 'Power BI',
-  icon: Monitor,
-  color: 'text-yellow-500'
-}, {
-  name: 'DevOps',
-  icon: Settings,
-  color: 'text-purple-400'
-}, {
-  name: 'Git',
-  icon: GitBranch,
-  color: 'text-red-400'
-}, {
-  name: 'HTML5',
-  icon: FileText,
-  color: 'text-orange-500'
-}, {
-  name: 'CSS',
-  icon: FileText,
-  color: 'text-blue-500'
-}];
+const skillGroups = [
+  {
+    name: 'Data & BI',
+    icon: BarChart3,
+    skills: ['SQL', 'Python (Pandas, NumPy)', 'Power BI', 'Excel', 'Data Visualization'],
+  },
+  {
+    name: 'Databases & APIs',
+    icon: Database,
+    skills: ['PostgreSQL', 'MySQL', 'FastAPI'],
+  },
+  {
+    name: 'OCR & Computer Vision',
+    icon: FileText,
+    skills: ['PaddleOCR', 'EasyOCR', 'Tesseract', 'CRNN', 'YOLOv8', 'Vision Transformers (ViT)', 'OpenCV'],
+  },
+  {
+    name: 'AI & ML',
+    icon: Code2,
+    skills: ['LLMs', 'AI agents', 'NLP', 'scikit-learn', 'XGBoost'],
+  },
+  {
+    name: 'Tools',
+    icon: GitBranch,
+    skills: ['Git', 'AWS (basic)'],
+  },
+];
+
+const certifications = [
+  'Claude Certified Developer - Foundations (Anthropic, 2026)',
+  'AWS Professional (Inventeq, 2025)',
+  'AWS Academy Graduate: Cloud Foundations and ML Foundations (2023)',
+];
 const About = () => {
   useEffect(() => {
     // Animate profile image
@@ -136,18 +128,8 @@ const About = () => {
               <h2 className="heading-primary text-5xl md:text-6xl font-bold mb-8 gradient-text-rainbow font-poppins">
                 About Me
               </h2>
-              <p className="text-body text-xl md:text-2xl text-muted-foreground leading-relaxed mb-8 font-inter">
-                Passionate Computer Science graduate with expertise in{' '}
-                <span className="text-primary font-semibold">Python</span>,{' '}
-                <span className="text-secondary font-semibold">SQL</span>,{' '}
-                <span className="text-accent font-semibold">AWS</span>, and{' '}
-                <span className="text-primary font-semibold">DevOps</span>.
-              </p>
               <p className="text-body text-xl md:text-2xl text-muted-foreground leading-relaxed font-inter">
-                Experienced in building real-time dashboards, automating pipelines, 
-                and creating scalable cloud-native applications. I transform complex 
-                data into actionable insights and love crafting elegant solutions 
-                to challenging problems.
+                Data Analyst and Associate Consultant (Data Ops) at Aquarient Technologies with about 1.5 years of experience across clinical, engineering and automation data. I build schema-driven extraction tools and computer vision pipelines that convert PDFs and electrical diagrams into structured, analysis-ready data at around 90% accuracy, and I report results to stakeholders with SQL, Power BI and Python. Claude Certified Developer (Anthropic).
               </p>
             </div>
 
@@ -156,20 +138,38 @@ const About = () => {
               <h3 className="heading-secondary text-3xl md:text-4xl font-semibold mb-8 text-foreground font-poppins">
                 Technical Skills
               </h3>
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-                {skills.map((skill, index) => (
+              <div className="grid sm:grid-cols-2 gap-6">
+                {skillGroups.map((group, index) => (
                   <div 
-                    key={skill.name} 
-                    className="skill-item skill-card glass-card p-6 rounded-2xl text-center group cursor-pointer hover-scale"
+                    key={group.name} 
+                    className="skill-item skill-card glass-card p-6 rounded-2xl group"
                     style={{ animationDelay: `${index * 0.1}s` }}
                   >
-                    <skill.icon 
-                      size={50} 
-                      className={`${skill.color} mx-auto mb-4 skill-icon group-hover:scale-125 transition-all duration-500`} 
-                    />
-                    <p className="text-sm md:text-base font-semibold text-foreground/90 group-hover:text-foreground transition-colors font-inter">
-                      {skill.name}
-                    </p>
+                    <div className="flex items-center gap-3 mb-4">
+                      <group.icon size={28} className="text-primary skill-icon group-hover:scale-110 transition-all duration-500" />
+                      <h4 className="text-base font-semibold text-foreground font-inter">{group.name}</h4>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {group.skills.map((skill) => (
+                        <span key={skill} className="px-3 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full border border-primary/20">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="certifications-list">
+              <h3 className="heading-secondary text-2xl md:text-3xl font-semibold mb-5 text-foreground font-poppins">
+                Certifications
+              </h3>
+              <div className="space-y-3">
+                {certifications.map((certification) => (
+                  <div key={certification} className="glass-card p-4 rounded-2xl flex items-start gap-3">
+                    <Award className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
+                    <p className="text-sm md:text-base text-foreground/90 font-inter">{certification}</p>
                   </div>
                 ))}
               </div>

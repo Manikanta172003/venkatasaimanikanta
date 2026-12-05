@@ -124,7 +124,7 @@ const Footer = () => {
           </div>
           
           <div className="text-sm text-muted-foreground">
-            Built with React, GSAP & Modern Web Technologies
+            Focused on data, documents & automation
           </div>
         </div>
       </div>

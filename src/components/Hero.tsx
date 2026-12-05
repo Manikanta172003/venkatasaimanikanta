@@ -124,16 +124,17 @@ const Hero = () => {
             </span>
           </h1>
           <h2 className="heading-secondary text-3xl md:text-4xl font-light text-foreground/90 font-inter">
-            Software Developer
+            Data Analyst | Data Engineer | AI Automation
           </h2>
         </div>
 
         <div className="hero-subtitle mb-10">
           <p className="text-body text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Transforming data into intelligent solutions with expertise in 
-            <span className="text-primary font-semibold"> Python</span>,
-            <span className="text-secondary font-semibold"> AWS</span>, and
-            <span className="text-accent font-semibold"> DevOps</span>
+            Turning unstructured documents and diagrams into accurate, audit-ready data with{' '}
+            <span className="text-primary font-semibold">Python</span>,{' '}
+            <span className="text-secondary font-semibold">SQL</span>,{' '}
+            <span className="text-accent font-semibold">OCR</span> and{' '}
+            <span className="text-primary font-semibold">computer vision</span>.
           </p>
         </div>
 
