@@ -1,6 +1,17 @@
 export const experienceSubtitle = 'Building document intelligence and data automation in production';
 
-export const experienceEntries = [
+export type ExperienceEntry = {
+  role: string;
+  company: string;
+  dateRange: string;
+  duration: string;
+  current: boolean;
+  highlights: { title: string; description: string }[];
+  technologies: string[];
+  project?: { title: string; subtitle: string };
+};
+
+export const experienceEntries: ExperienceEntry[] = [
   {
     role: 'Associate Consultant - Data Ops',
     company: 'Aquarient Technologies',
@@ -52,10 +63,27 @@ export const experienceEntries = [
       },
     ],
     technologies: ['Python', 'XGBoost', 'GridSearchCV', 'Feature Engineering', 'Exploratory Data Analysis', 'Model Evaluation'],
+    project: {
+      title: 'Enhanced Cryptocurrency Price Prediction',
+      subtitle: 'XGBoost Algorithm with Comparative Analysis',
+    },
   },
-] as const;
+] ;
 
-export const featuredProjects = [
+export type FeaturedProject = {
+  title: string;
+  category: string;
+  badge?: string;
+  note?: string;
+  description: string;
+  technologies: string[];
+  demoUrl?: string;
+  githubUrl?: string;
+  flagship?: boolean;
+  image?: 'stock' | 'crypto' | 'fakeNews';
+};
+
+export const featuredProjects: FeaturedProject[] = [
   {
     title: 'SchematicIQ SLD - AI for Electrical Single-Line Diagrams',
     category: 'Work project',
@@ -102,6 +130,4 @@ export const featuredProjects = [
     githubUrl: 'https://github.com/Manikanta172003/Crypto-currency',
     image: 'crypto',
   },
-] as const;
-
-export type FeaturedProject = (typeof featuredProjects)[number];
+];
